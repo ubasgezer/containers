@@ -17,8 +17,11 @@ on:
           - base-8.3
           - base-8.3-decimal
           - base-8.5
+          - base-8.6
           - frankenphp-8.5
           - frankenphp-8.5-alpine
+          - frankenphp-8.6
+          - frankenphp-8.6-alpine
 
 permissions:
   contents: read
@@ -39,8 +42,11 @@ jobs:
             {"id": "base-8.3",              "context": "php-fpm/8.3",           "name": "ghcr.io/ubasgezer/php-fpm/base",   "tag": "8.3"},
             {"id": "base-8.3-decimal",      "context": "php-fpm/8.3-decimal",   "name": "ghcr.io/ubasgezer/php-fpm/base",   "tag": "8.3-decimal"},
             {"id": "base-8.5",              "context": "php-fpm/8.5",           "name": "ghcr.io/ubasgezer/php-fpm/base",   "tag": "8.5"},
+            {"id": "base-8.6",              "context": "php-fpm/8.6",           "name": "ghcr.io/ubasgezer/php-fpm/base",   "tag": "8.6"},
             {"id": "frankenphp-8.5",        "context": "frankenphp/8.5",        "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.5"},
-            {"id": "frankenphp-8.5-alpine", "context": "frankenphp/8.5-alpine", "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.5-alpine"}
+            {"id": "frankenphp-8.5-alpine", "context": "frankenphp/8.5-alpine", "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.5-alpine"},
+            {"id": "frankenphp-8.6",        "context": "frankenphp/8.6",        "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.6"},
+            {"id": "frankenphp-8.6-alpine", "context": "frankenphp/8.6-alpine", "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.6-alpine"}
           ]'
           echo "images=$(jq -c --arg s "$SELECTED" 'map(select($s == "all" or .id == $s))' <<< "$images")" >> "$GITHUB_OUTPUT"
 
