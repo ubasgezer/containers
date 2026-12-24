@@ -1,0 +1,20 @@
+services:
+  mail2tg:
+    image: ghcr.io/ubasgezer/mail2tg:latest
+    container_name: mail2tg
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
+    configs:
+      - source: mail2tg
+        target: /etc/mail2tg.yaml
+
+configs:
+  mail2tg:
+    content: |
+      routes:
+        alerts: "-1001234567890"
+        me: "123456789"
+      default: "123456789"

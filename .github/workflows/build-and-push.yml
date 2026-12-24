@@ -22,6 +22,7 @@ on:
           - frankenphp-8.5-alpine
           - frankenphp-8.6
           - frankenphp-8.6-alpine
+          - mail2tg
 
 permissions:
   contents: read
@@ -46,7 +47,8 @@ jobs:
             {"id": "frankenphp-8.5",        "context": "frankenphp/8.5",        "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.5"},
             {"id": "frankenphp-8.5-alpine", "context": "frankenphp/8.5-alpine", "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.5-alpine"},
             {"id": "frankenphp-8.6",        "context": "frankenphp/8.6",        "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.6"},
-            {"id": "frankenphp-8.6-alpine", "context": "frankenphp/8.6-alpine", "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.6-alpine"}
+            {"id": "frankenphp-8.6-alpine", "context": "frankenphp/8.6-alpine", "name": "ghcr.io/ubasgezer/frankenphp/base", "tag": "8.6-alpine"},
+            {"id": "mail2tg",               "context": "mail2tg",               "name": "ghcr.io/ubasgezer/mail2tg",        "tag": "latest"}
           ]'
           echo "images=$(jq -c --arg s "$SELECTED" 'map(select($s == "all" or .id == $s))' <<< "$images")" >> "$GITHUB_OUTPUT"
 
